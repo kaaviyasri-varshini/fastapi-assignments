@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Schools List - School Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header-section">
+        <h2>Schools</h2>
+        <a href="/schools/add" class="btn btn-primary">Add School</a>
+    </div>
+    
+    {% if schools %}
+    <table class="schools-table">
+        <thead>
+            <tr>
+                <th>SID</th>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Students</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for school in schools %}
+            <tr class="school-row" onclick="window.location.href='/schools/{{ school.sid }}'">
+                <td>{{ school.sid }}</td>
+                <td>{{ school.name }}</td>
+                <td>{{ school.address }}</td>
+                <td>{{ school.students }}</td>
+                <td class="actions" onclick="event.stopPropagation()">
+                    <a href="/schools/{{ school.sid }}/edit" class="btn btn-small btn-secondary">Edit</a>
+                    <form method="post" action="/schools/{{ school.sid }}/delete" style="display: inline;">
+                        <button type="submit" class="btn btn-small btn-danger" 
+                                onclick="return confirm('Are you sure you want to delete this school?')">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <p>No schools found. <a href="/schools/add">Add the first school</a></p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
